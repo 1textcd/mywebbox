@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWebBox.pw — Полезные ссылки</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23ffffff'/><path d='M18 42l16-16 6 6-16 16z' fill='%238B5CF6'/><path d='M36 22l8-8 10 10-8 8z' fill='%234F46E5'/></svg>">
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --accent-color: #4f46e5;
+            --accent-hover: #4338ca;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3.2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+			font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .search-box {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+        }
+
+        main {
+            max-width: 1100px;
+            width: 100%;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            flex-grow: 1;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #111827;
+        }
+
+        .card-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: #eee;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background-color: var(--accent-color);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            margin-top: auto;
+        }
+
+        .back { display: inline-block; margin-bottom: 1rem; color: var(--accent-color); text-decoration: none; }
+        h2.section { font-size: 1.1rem; color: var(--text-muted); margin: 2rem 0 1rem; }
+        section:first-child h2.section { margin-top: 0; }
+        a.card { color: inherit; text-decoration: none; justify-content: flex-start; padding: 1rem 1.25rem; overflow-wrap: anywhere; }
+        a.card h3 { font-size: 1.1rem; color: #111827; }
+        a.card p { font-size: 0.95rem; color: var(--text-muted); }
+        a.card:hover, a.card:focus-visible { border-color: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>MyWebBox.pw</h1>
+        <p>Полезные ссылки</p>
+        <a class="back" href="index.html">← К утилитам</a>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Поиск по ссылкам..." oninput="filterLinks()">
+        </div>
+    </header>
+
+    <main>
+
+        <!--
+            КАК ДОБАВИТЬ ССЫЛКУ: копируем блок <a class="card">...</a> внутри нужного раздела
+            и меняем адрес, название и описание.
+            КАК ДОБАВИТЬ РАЗДЕЛ: копируем весь блок <section>...</section>.
+        -->
+
+        <section>
+            <h2 class="section">Полезное</h2>
+            <div class="grid">
+                <a class="card" href="https://www.aviasales.ru" target="_blank" rel="noopener">
+                    <h3>Aviasales</h3>
+                    <p>Агрегатор дешёвых авиабилетов</p>
+                </a>
+				<a class="card" href="https://ru.trip.com/" target="_blank" rel="noopener">
+                    <h3>Тrip.com</h3>
+                    <p>Авиабилеты</p>
+                </a>	
+				
+                <a class="card" href="https://www.booking.com/" target="_blank" rel="noopener">
+                    <h3>Booking.com</h3>
+                    <p>Отели</p>
+                </a>
+				
+				<a class="card" href="https://telwel.io/" target="_blank" rel="noopener">
+                    <h3>Telwel.io</h3>
+                    <p>eSIM по местным тарифам в 200+ странах</p>
+                </a>
+				<a class="card" href="https://unisimka.ru/" target="_blank" rel="noopener">
+                    <h3>UNISIMKA</h3>
+                    <p>eSIM-адаптер UNISIMKA — модуль eSIM для смартфона</p>
+                </a>
+				
+				
+				<a class="card" href="https://www.cherehapa.ru/" target="_blank" rel="noopener">
+                    <h3>Cherehapa (Черехапа)</h3>
+                    <p>Туристическое страхование</p>
+                </a>
+				<a class="card" href="https://polis812.ru/vzr" target="_blank" rel="noopener">
+                    <h3>Polis812</h3>
+                    <p>Туристическое страхование</p>
+                </a>
+				<a class="card" href="https://www.sravni.ru/vzr/" target="_blank" rel="noopener">
+                    <h3>Сравни.ру</h3>
+                    <p>Туристическое страхование</p>
+                </a>
+								
+				
+			
+				
+				
+
+            </div>
+        </section>
+
+
+        <section>
+            <h2 class="section">Работа</h2>
+            <div class="grid">
+                <a class="card" href="https://github.com" target="_blank" rel="noopener">
+                    <h3>GitHub</h3>
+                    <p>Хранение кода</p>
+                </a>
+                <a class="card" href="https://developer.mozilla.org/ru/" target="_blank" rel="noopener">
+                    <h3>MDN</h3>
+                    <p>Справочник по HTML, CSS и JavaScript</p>
+                </a>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section">Разное</h2>
+            <div class="grid">
+                <a class="card" href="https://ru.wikipedia.org" target="_blank" rel="noopener">
+                    <h3>Википедия</h3>
+                    <p>Свободная энциклопедия</p>
+                </a>
+				
+				<a class="card" href="https://www.bybit.com/" target="_blank" rel="noopener">
+                    <h3>Bybit</h3>
+                    <p>Финансовая платформа</p>
+                </a>
+				
+				
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; MyWebBox.pw — Персональная коллекция микроприложений</p>
+    </footer>
+
+    <script>
+        function filterLinks() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('main section').forEach(section => {
+                let found = false;
+                section.querySelectorAll('.card').forEach(card => {
+                    const match = card.textContent.toLowerCase().includes(query);
+                    card.style.display = match ? '' : 'none';
+                    if (match) found = true;
+                });
+                section.style.display = found ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
